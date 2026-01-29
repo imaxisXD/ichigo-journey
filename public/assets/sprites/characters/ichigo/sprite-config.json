@@ -1,0 +1,191 @@
+{
+  "sheets": {
+    "idle": {
+      "path": "./ichigo-kurosaki/idle.png",
+      "columns": 4,
+      "rows": 4,
+      "frameWidth": 32,
+      "frameHeight": 48
+    },
+    "walk": {
+      "path": "./ichigo-kurosaki/walk.png",
+      "columns": 6,
+      "rows": 4,
+      "frameWidth": 32,
+      "frameHeight": 48
+    },
+    "walkRight": {
+      "path": "./walk-right.png",
+      "columns": 3,
+      "rows": 3,
+      "frameWidth": 192,
+      "frameHeight": 192
+    },
+    "walkLeft": {
+      "path": "./walk-left.png",
+      "columns": 3,
+      "rows": 3,
+      "frameWidth": 192,
+      "frameHeight": 192
+    },
+    "attack": {
+      "path": "./ichigo-kurosaki/attack.png",
+      "columns": 6,
+      "rows": 3,
+      "frameWidth": 32,
+      "frameHeight": 48
+    },
+    "dash": {
+      "path": "./ichigo-kurosaki/dash.png",
+      "columns": 8,
+      "rows": 1,
+      "frameWidth": 32,
+      "frameHeight": 48
+    },
+    "hurt": {
+      "path": "./ichigo-kurosaki/hurt.png",
+      "columns": 3,
+      "rows": 1,
+      "frameWidth": 32,
+      "frameHeight": 48
+    },
+    "death": {
+      "path": "./ichigo-kurosaki/death.png",
+      "columns": 9,
+      "rows": 1,
+      "frameWidth": 32,
+      "frameHeight": 48
+    },
+    "special": {
+      "path": "./ichigo-kurosaki/special.png",
+      "columns": 11,
+      "rows": 1,
+      "frameWidth": 32,
+      "frameHeight": 48
+    }
+  },
+  "animations": {
+    "idle": {
+      "down": {
+        "sheet": "idle",
+        "startFrame": 0,
+        "frameCount": 4,
+        "frameDuration": 150,
+        "loop": true,
+        "scale": 4
+      },
+      "up": {
+        "sheet": "idle",
+        "startFrame": 4,
+        "frameCount": 4,
+        "frameDuration": 150,
+        "loop": true,
+        "scale": 4
+      },
+      "left": {
+        "sheet": "idle",
+        "startFrame": 8,
+        "frameCount": 4,
+        "frameDuration": 150,
+        "loop": true,
+        "scale": 4
+      },
+      "right": {
+        "sheet": "idle",
+        "startFrame": 12,
+        "frameCount": 4,
+        "frameDuration": 150,
+        "loop": true,
+        "scale": 4
+      }
+    },
+    "walk": {
+      "down": {
+        "sheet": "walk",
+        "startFrame": 0,
+        "frameCount": 6,
+        "frameDuration": 100,
+        "loop": true,
+        "scale": 4
+      },
+      "up": {
+        "sheet": "walk",
+        "startFrame": 6,
+        "frameCount": 6,
+        "frameDuration": 100,
+        "loop": true,
+        "scale": 4
+      },
+      "left": {
+        "sheet": "walkLeft",
+        "startFrame": 0,
+        "frameCount": 8,
+        "frameDuration": 100,
+        "loop": true
+      },
+      "right": {
+        "sheet": "walkRight",
+        "startFrame": 0,
+        "frameCount": 9,
+        "frameDuration": 100,
+        "loop": true
+      }
+    },
+    "attack1": {
+      "sheet": "attack",
+      "startFrame": 0,
+      "frameCount": 6,
+      "frameDuration": 50,
+      "loop": false,
+      "scale": 4
+    },
+    "attack2": {
+      "sheet": "attack",
+      "startFrame": 6,
+      "frameCount": 6,
+      "frameDuration": 50,
+      "loop": false,
+      "scale": 4
+    },
+    "attack3": {
+      "sheet": "attack",
+      "startFrame": 12,
+      "frameCount": 6,
+      "frameDuration": 50,
+      "loop": false,
+      "scale": 4
+    },
+    "dash": {
+      "sheet": "dash",
+      "startFrame": 0,
+      "frameCount": 8,
+      "frameDuration": 40,
+      "loop": false,
+      "scale": 4
+    },
+    "hurt": {
+      "sheet": "hurt",
+      "startFrame": 0,
+      "frameCount": 3,
+      "frameDuration": 80,
+      "loop": false,
+      "scale": 4
+    },
+    "death": {
+      "sheet": "death",
+      "startFrame": 0,
+      "frameCount": 9,
+      "frameDuration": 100,
+      "loop": false,
+      "scale": 4
+    },
+    "special": {
+      "sheet": "special",
+      "startFrame": 0,
+      "frameCount": 11,
+      "frameDuration": 60,
+      "loop": false,
+      "scale": 4
+    }
+  }
+}

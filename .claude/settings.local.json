@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:excaliburjs.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(cd /Users/abhishekmac/Desktop/Hobby\\\\ Projects/ichigo-journey && npm install:*)",
+      "Bash(cd /Users/abhishekmac/Desktop/Hobby\\\\ Projects/ichigo-journey && npx tsc:*)",
+      "Bash(cd:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "WebFetch(domain:lab.rosebud.ai)",
+      "Bash(timeout 10 npm run dev:*)",
+      "Bash(tree:*)",
+      "Bash(find:*)",
+      "Bash(npm install)",
+      "WebFetch(domain:docs.convex.dev)",
+      "Bash(grep:*)",
+      "Bash(npm install:*)",
+      "Bash(for:*)",
+      "Bash(done)",
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(cd /Users/abhishekmac/Desktop/Hobby\\\\ Projects/ichigo-sprite-creator && npx convex dev --once 2>&1:*)",
+      "Bash(cd /Users/abhishekmac/Desktop/Hobby\\\\ Projects/ichigo-sprite-creator && npx convex codegen:*)",
+      "Bash(sips:*)"
+    ]
+  }
+}
