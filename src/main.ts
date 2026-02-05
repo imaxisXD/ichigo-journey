@@ -1,9 +1,21 @@
 import { Color, DisplayMode, Engine, FadeInOut } from 'excalibur';
 import { TestScene } from './scenes/test-scene';
+import { CharacterSelectScene } from './scenes/character-select-scene';
 import { LoadingScene } from './scenes/base/loading-scene';
+import { KarakuraTownScene } from './scenes/karakura-town-scene';
 import { GAME_CONFIG } from './config/constants';
 import { gameState } from './core/state/game-state';
 import { eventBus } from './core/events/event-bus';
+
+interface SceneWithGameText {
+  renderGameToText?: () => string;
+}
+
+interface DebugGameWindow extends Window {
+  game: Engine;
+  render_game_to_text: () => string;
+  advanceTime: (ms: number) => Promise<void>;
+}
 
 // Bleach RPG - Scalable Architecture
 // Built with Excalibur.js + Component-based design
@@ -32,6 +44,8 @@ const game = new Engine({
     allow: false, // Force WebGL, don't fall back to Canvas2D
   },
   scenes: {
+    'character-select': CharacterSelectScene,
+    'karakura-town': KarakuraTownScene,
     test: TestScene,
     loading: LoadingScene,
   },
@@ -48,7 +62,7 @@ eventBus.on('scene:loaded', (payload) => {
 });
 
 // Start the game with the test scene
-game.start('test', {
+game.start('character-select', {
   inTransition: new FadeInOut({
     duration: 300,
     direction: 'in',
@@ -73,5 +87,27 @@ game.start('test', {
   console.error('Failed to start game:', error);
 });
 
-// Export game instance for debugging
-(window as unknown as { game: Engine }).game = game;
+// Export deterministic hooks for automation/debugging.
+const debugWindow = window as unknown as DebugGameWindow;
+debugWindow.game = game;
+debugWindow.render_game_to_text = () => {
+  const scene = game.currentScene as SceneWithGameText;
+  if (scene && typeof scene.renderGameToText === 'function') {
+    return scene.renderGameToText();
+  }
+
+  return JSON.stringify({
+    mode: game.currentSceneName,
+    coordinateSystem: 'origin top-left, +x right, +y down',
+    actors: game.currentScene?.actors.length ?? 0,
+  });
+};
+
+debugWindow.advanceTime = async (ms: number): Promise<void> => {
+  const targetMs = Number.isFinite(ms) ? Math.max(0, ms) : 0;
+  // Keep browser-driven update flow for reliable keyboard/mouse integration
+  // with automation clients that synthesize DOM input events.
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve, targetMs);
+  });
+};

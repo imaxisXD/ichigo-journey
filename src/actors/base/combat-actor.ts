@@ -1,4 +1,4 @@
-import { Engine, vec, Vector } from 'excalibur';
+import { CollisionType, Engine, Shape, vec, Vector } from 'excalibur';
 import { CharacterActor } from './character-actor';
 import { HealthComponent } from '../components/health-component';
 import { StatsComponent } from '../components/stats-component';
@@ -50,6 +50,15 @@ export class CombatActor extends CharacterActor {
     this.addComponent(new HealthComponent(stats.maxHealth));
     this.addComponent(new StatsComponent(stats));
     this.addComponent(new AbilityComponent(this.config.abilities));
+
+    // Use active collisions with a smaller feet collider for smoother navigation.
+    const feetWidth = Math.max(24, this.width * 0.42);
+    const feetHeight = Math.max(20, this.height * 0.24);
+    const feetOffsetY = this.height * 0.24;
+    this.body.collisionType = CollisionType.Active;
+    this.collider.set(
+      Shape.Box(feetWidth, feetHeight, vec(0.5, 0.5), vec(0, feetOffsetY))
+    );
 
     // Emit spawn event
     eventBus.emit('character:spawned', {

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "characters": [
+    {
+      "id": "ichigo",
+      "name": "Ichigo",
+      "path": "/assets/sprites/characters/ichigo",
+      "updatedAt": "2026-01-30T00:00:00.000Z"
+    }
+  ]
+}

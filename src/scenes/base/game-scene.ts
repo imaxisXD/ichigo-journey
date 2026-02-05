@@ -16,6 +16,10 @@ export interface SceneTransitionData {
   /** Player spawn position */
   spawnX?: number;
   spawnY?: number;
+  /** Selected character for player scenes */
+  characterId?: string;
+  characterName?: string;
+  characterPath?: string;
   /** Previous scene ID */
   fromScene?: string;
   /** Custom data */

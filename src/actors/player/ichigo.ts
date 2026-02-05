@@ -23,6 +23,7 @@ export interface CharacterSpriteLoader {
  */
 export class Ichigo extends CombatActor {
   private spriteLoader: CharacterSpriteLoader;
+  private inputLocked = false;
 
   constructor(spriteLoader: CharacterSpriteLoader, spawn?: SpawnConfig) {
     super(ICHIGO_CONFIG, spawn);
@@ -45,6 +46,11 @@ export class Ichigo extends CombatActor {
   override onPreUpdate(engine: Engine, elapsedMs: number): void {
     // Call parent for cooldown updates
     super.onPreUpdate(engine, elapsedMs);
+
+    if (this.inputLocked) {
+      this.vel = vec(0, 0);
+      return;
+    }
 
     // Handle dash movement (skip normal input during dash)
     if (this.isDashing) {
@@ -291,5 +297,16 @@ export class Ichigo extends CombatActor {
    */
   private wasKeyPressed(keyboard: Engine['input']['keyboard'], keys: readonly string[]): boolean {
     return keys.some(key => keyboard.wasPressed(key as Keys));
+  }
+
+  setInputLocked(locked: boolean): void {
+    this.inputLocked = locked;
+    if (locked) {
+      this.vel = vec(0, 0);
+    }
+  }
+
+  isInputLocked(): boolean {
+    return this.inputLocked;
   }
 }

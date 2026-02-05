@@ -181,15 +181,32 @@ export class SpriteSheetCharacterLoader {
    * Build 8-directional animation set
    */
   private buildDirectionalAnimations(config: DirectionalAnimationConfig): DirectionalAnimations {
+    const partial = config as Partial<DirectionalAnimationConfig>;
+    const fallback =
+      partial.down ??
+      partial.up ??
+      partial.left ??
+      partial.right ??
+      (Object.values(partial)[0] as AnimationConfig | undefined);
+
+    if (!fallback) {
+      throw new Error('SpriteSheetCharacterLoader: Missing directional animation config');
+    }
+
+    const resolveConfig = (dir: Direction): AnimationConfig => {
+      const fallbackDir = DIRECTION_FALLBACK[dir];
+      return (partial[dir] ?? partial[fallbackDir] ?? fallback) as AnimationConfig;
+    };
+
     return {
-      up: this.buildAnimation(config.up),
-      'up-right': this.buildAnimation(config['up-right']),
-      right: this.buildAnimation(config.right),
-      'down-right': this.buildAnimation(config['down-right']),
-      down: this.buildAnimation(config.down),
-      'down-left': this.buildAnimation(config['down-left']),
-      left: this.buildAnimation(config.left),
-      'up-left': this.buildAnimation(config['up-left']),
+      up: this.buildAnimation(resolveConfig('up')),
+      'up-right': this.buildAnimation(resolveConfig('up-right')),
+      right: this.buildAnimation(resolveConfig('right')),
+      'down-right': this.buildAnimation(resolveConfig('down-right')),
+      down: this.buildAnimation(resolveConfig('down')),
+      'down-left': this.buildAnimation(resolveConfig('down-left')),
+      left: this.buildAnimation(resolveConfig('left')),
+      'up-left': this.buildAnimation(resolveConfig('up-left')),
     };
   }
 
@@ -217,9 +234,14 @@ export class SpriteSheetCharacterLoader {
       config.loop ? AnimationStrategy.Loop : AnimationStrategy.Freeze
     );
 
-    // Apply uniform scale if specified (useful when frame size differs from character size)
-    if (config.scale && config.scale !== 1) {
-      animation.scale = vec(config.scale, config.scale);
+    const sheetConfig = this.config.sheets[config.sheet];
+    const defaultScale =
+      config.scale ??
+      (sheetConfig ? GAME_CONFIG.CHARACTER_HEIGHT / sheetConfig.frameHeight : 1);
+
+    // Apply uniform scale if specified or derived from sheet size
+    if (defaultScale && defaultScale !== 1) {
+      animation.scale = vec(defaultScale, defaultScale);
     }
 
     return animation;
@@ -232,6 +254,21 @@ export class SpriteSheetCharacterLoader {
  * Row 4: up, Row 5: up-right, Row 6: right, Row 7: down-right
  */
 const DIRECTION_ROW_ORDER: Direction[] = ALL_DIRECTIONS;
+
+/**
+ * Fallback mapping when only 4-direction sprites are available.
+ * Diagonals fall back to the nearest horizontal direction.
+ */
+const DIRECTION_FALLBACK: Record<Direction, Direction> = {
+  up: 'up',
+  down: 'down',
+  left: 'left',
+  right: 'right',
+  'up-left': 'left',
+  'down-left': 'left',
+  'up-right': 'right',
+  'down-right': 'right',
+};
 
 /**
  * Helper to build a directional animation config from an 8-row sprite sheet.
@@ -372,6 +409,38 @@ export async function loadSpriteConfig(basePath: string): Promise<CharacterSprit
   }
 }
 
+function resolveSheetPath(pathValue: string, basePath: string): string {
+  const trimmedBase = basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
+
+  if (/^(https?:)?\/\//.test(pathValue)) {
+    return pathValue;
+  }
+  if (pathValue.startsWith('/')) {
+    return pathValue;
+  }
+  if (pathValue.startsWith('./')) {
+    return `${trimmedBase}/${pathValue.slice(2)}`;
+  }
+  return `${trimmedBase}/${pathValue}`;
+}
+
+function normalizeSpriteConfigPaths(
+  config: CharacterSpriteConfig,
+  basePath: string
+): CharacterSpriteConfig {
+  const sheets = Object.fromEntries(
+    Object.entries(config.sheets).map(([key, sheet]) => [
+      key,
+      { ...sheet, path: resolveSheetPath(sheet.path, basePath) },
+    ])
+  );
+
+  return {
+    ...config,
+    sheets,
+  };
+}
+
 /**
  * Create a SpriteSheetCharacterLoader by loading sprite-config.json from the given path.
  * Falls back to createSimpleConfig() if the JSON file doesn't exist or is invalid.
@@ -385,7 +454,9 @@ export async function createSpriteLoaderFromConfig(
 
   if (jsonConfig) {
     console.log(`[SpriteLoader] Loaded config from ${basePath}/sprite-config.json`);
-    return new SpriteSheetCharacterLoader(jsonConfig);
+    return new SpriteSheetCharacterLoader(
+      normalizeSpriteConfigPaths(jsonConfig, basePath)
+    );
   }
 
   console.log(`[SpriteLoader] Using default config for ${basePath}`);

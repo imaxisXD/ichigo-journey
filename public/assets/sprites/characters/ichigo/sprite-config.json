@@ -1,14 +1,14 @@
 {
   "sheets": {
     "idle": {
-      "path": "./ichigo-kurosaki/idle.png",
+      "path": "./idle.png",
       "columns": 4,
       "rows": 4,
       "frameWidth": 32,
       "frameHeight": 48
     },
     "walk": {
-      "path": "./ichigo-kurosaki/walk.png",
+      "path": "./walk.png",
       "columns": 6,
       "rows": 4,
       "frameWidth": 32,
@@ -29,35 +29,35 @@
       "frameHeight": 192
     },
     "attack": {
-      "path": "./ichigo-kurosaki/attack.png",
+      "path": "./attack.png",
       "columns": 6,
       "rows": 3,
       "frameWidth": 32,
       "frameHeight": 48
     },
     "dash": {
-      "path": "./ichigo-kurosaki/dash.png",
+      "path": "./dash.png",
       "columns": 8,
       "rows": 1,
       "frameWidth": 32,
       "frameHeight": 48
     },
     "hurt": {
-      "path": "./ichigo-kurosaki/hurt.png",
+      "path": "./hurt.png",
       "columns": 3,
       "rows": 1,
       "frameWidth": 32,
       "frameHeight": 48
     },
     "death": {
-      "path": "./ichigo-kurosaki/death.png",
+      "path": "./death.png",
       "columns": 9,
       "rows": 1,
       "frameWidth": 32,
       "frameHeight": 48
     },
     "special": {
-      "path": "./ichigo-kurosaki/special.png",
+      "path": "./special.png",
       "columns": 11,
       "rows": 1,
       "frameWidth": 32,
@@ -117,18 +117,20 @@
         "scale": 4
       },
       "left": {
-        "sheet": "walkLeft",
-        "startFrame": 0,
-        "frameCount": 8,
+        "sheet": "walk",
+        "startFrame": 12,
+        "frameCount": 6,
         "frameDuration": 100,
-        "loop": true
+        "loop": true,
+        "scale": 4
       },
       "right": {
-        "sheet": "walkRight",
-        "startFrame": 0,
-        "frameCount": 9,
+        "sheet": "walk",
+        "startFrame": 18,
+        "frameCount": 6,
         "frameDuration": 100,
-        "loop": true
+        "loop": true,
+        "scale": 4
       }
     },
     "attack1": {

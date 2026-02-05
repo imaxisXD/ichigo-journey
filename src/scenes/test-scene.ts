@@ -16,7 +16,8 @@ import { GAME_CONFIG } from '../config/constants';
 import { HealthBar } from '../ui/components/health-bar';
 import { AbilityBar } from '../ui/components/ability-bar';
 import { eventBus } from '../core/events/event-bus';
-import { ichigoSpriteSheetLoader } from '../resources/sprites';
+import { createCharacterSpriteLoaderAsync, ichigoSpriteSheetLoader } from '../resources/sprites';
+import type { SpriteSheetCharacterLoader } from '../resources/sprites';
 
 // Chess board colors
 const LIGHT_TILE = Color.fromHex('#d8d8d8');
@@ -56,9 +57,19 @@ export class TestScene extends GameScene {
   private abilityBar: AbilityBar | null = null;
   private fpsText: ScreenElement | null = null;
   private fpsUpdateTimer = 0;
+  private selectedCharacterPath: string | null = null;
 
   constructor() {
     super('test');
+  }
+
+  protected override handleActivationData(data: SceneTransitionData): void {
+    this.selectedCharacterPath = typeof data.characterPath === 'string' ? data.characterPath : null;
+
+    // Handle spawn position from transition data
+    if (this.player && data.spawnX !== undefined && data.spawnY !== undefined) {
+      this.player.pos = vec(data.spawnX, data.spawnY);
+    }
   }
 
   override onInitialize(engine: Engine): void {
@@ -91,15 +102,19 @@ export class TestScene extends GameScene {
    */
   private async initializePlayer(engine: Engine): Promise<void> {
     try {
+      const spriteLoader: SpriteSheetCharacterLoader = this.selectedCharacterPath
+        ? await createCharacterSpriteLoaderAsync(this.selectedCharacterPath)
+        : ichigoSpriteSheetLoader;
+
       // Load sprite sheets
-      if (!ichigoSpriteSheetLoader.isLoaded()) {
-        console.log('[TestScene] Loading Ichigo sprite sheets...');
-        await ichigoSpriteSheetLoader.load();
+      if (!spriteLoader.isLoaded()) {
+        console.log('[TestScene] Loading sprite sheets...');
+        await spriteLoader.load();
         console.log('[TestScene] Sprite sheets loaded!');
       }
 
       // Create player with loaded sprites
-      this.player = new Ichigo(ichigoSpriteSheetLoader, { x: 0, y: 0 });
+      this.player = new Ichigo(spriteLoader, { x: 0, y: 0 });
       this.add(this.player);
 
       // Create game UI (needs player reference)
@@ -340,13 +355,6 @@ export class TestScene extends GameScene {
     eventBus.on('ability:projectile-spawned', (payload) => {
       console.log(`[Ability] Projectile spawned for ${payload.abilityId} at (${payload.x}, ${payload.y})`);
     });
-  }
-
-  override handleActivationData(data: SceneTransitionData): void {
-    // Handle spawn position from transition data
-    if (this.player && data.spawnX !== undefined && data.spawnY !== undefined) {
-      this.player.pos = vec(data.spawnX, data.spawnY);
-    }
   }
 
   override onPause(): void {

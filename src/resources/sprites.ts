@@ -185,20 +185,10 @@ export const ichigoMultiSheetConfig: CharacterSpriteConfig = {
       frameWidth: 32,
       frameHeight: 48,
     },
-    walkLeft: {
-      path: '/assets/sprites/characters/ichigo/walk-left.png',
-      columns: 3,
-      rows: 3,
-      frameWidth: 192,
-      frameHeight: 192,
-    },
   },
   animations: {
     idle: buildIchigoDirectionalConfig('idle', 4, speed.IDLE, 4),
-    walk: {
-      ...buildIchigoDirectionalConfig('walk', 6, speed.WALK, 6),
-      left: { sheet: 'walkLeft', startFrame: 0, frameCount: 8, frameDuration: speed.WALK, loop: true },
-    },
+    walk: buildIchigoDirectionalConfig('walk', 6, speed.WALK, 6),
     attack1: { sheet: 'attack', startFrame: 0, frameCount: 4, frameDuration: speed.ATTACK, loop: false, scale },
     attack2: { sheet: 'attack', startFrame: 4, frameCount: 4, frameDuration: speed.ATTACK, loop: false, scale },
     attack3: { sheet: 'attack', startFrame: 8, frameCount: 4, frameDuration: speed.ATTACK, loop: false, scale },

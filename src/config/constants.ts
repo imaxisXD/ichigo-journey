@@ -62,6 +62,7 @@ export const INPUT_KEYS = {
   MOVE_DOWN: ['KeyS', 'ArrowDown'],
   MOVE_LEFT: ['KeyA', 'ArrowLeft'],
   MOVE_RIGHT: ['KeyD', 'ArrowRight'],
+  INTERACT: ['KeyE', 'Enter'],
   ATTACK: ['KeyJ', 'KeyZ'],
   DASH: ['KeyK', 'KeyX'],
   SPECIAL: ['KeyL', 'KeyC'],
